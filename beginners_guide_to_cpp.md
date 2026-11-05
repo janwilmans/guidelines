@@ -64,7 +64,7 @@ Now you have the first step out of the way, you can experiment by modifying the 
 ## books
 
 - A Tour of C++,  Bjarne Stroustrup - great introduction and overview of the language without going into too much details, ~200 pages.
-- C++ Software Design, Design Principles and Patterns for High-Quality Software by Klaus Iglberger - Highly recommended, explains the classic design patterns are their specific application in C++ with many examples.
+- C++ Software Design, Design Principles and Patterns for High-Quality Software by Klaus Iglberger - Highly recommended, explains the classic design patterns and their specific application in C++ with many examples.
 - The C++ Programming Language, Bjarne Stroustrup - the best reference, I would not recommend reading it cover to cover, but a great reference for looking up details.
 - C++23 Best Practices: Simple Rules with Specific Action Items for Better C++ by Jason Turner - Very good rules/guidelines based book.
 

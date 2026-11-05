@@ -15,7 +15,7 @@ These are the mottos I find useful, some of them I learned from Gert-Jan de Vos 
 -   DRY (Don't repeat yourself)
 -   Fail Early, use Guard Clauses (Check pre-conditions in a function and bail asap) [[P.7]](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#p7-catch-run-time-errors-early)
 -   Do not throw to catch
--   Design for debugging is a self-fulfilling prophesy
+-   Design for debugging is a self-fulfilling prophecy
 -   More explicit code is better code
 -   Create a Pit of Success (Make interfaces and types hard to use incorrectly)
 -   Comments are a code smell
@@ -35,11 +35,11 @@ but this cost me several hours to make, and the result was 288 lines of code. On
 **FAIL EARLY**: Sometimes called 'Guard Clauses' or 'Return Early Pattern'. Detecting and handling errors as soon as they occur, but also exiting a function ASAP. This helps to reduce nested if-statement and improved readability.
 A function should deal with pre-condition checks first. [example](https://cppcoach.godbolt.org/z/s6dY7sxY3) here to understand "what the function" does, the reader can focus on just lines 33-38. The pre-conditions or error-cases if there are any, are clearly separated from the happy-flow. There is also another reason to report errors as soon as they can be detected: letting a program continue in an erroneous state makes it harder and harder to find the root cause when you have to trace it back.
 
-**DO NOT THROW TO CATCH**: Do not throw exceptions with the intent to catching them yourself. Exceptions are nice on library boundaries, but should avoided to direct the logic flow of your program. If you feel your need to handle an exception in your code that throws it, consider returning a status object and make decisions on that. Exceptions should be err. exceptional ;) if you are expecting them, it is not an unexpected state of the program anymore.
+**DO NOT THROW TO CATCH**: Do not throw exceptions with the intent of catching them yourself. Exceptions are nice on library boundaries, but should be avoided to direct the logic flow of your program. If you feel you need to handle an exception in your code that throws it, consider returning a status object and make decisions on that. Exceptions should be err. exceptional ;) if you are expecting them, it is not an unexpected state of the program anymore.
 
 **COMMENTS ARE A CODE SMELL**: I do not mean: "All comments are bad". However, often comments are used to compensate in some way for the fact that the author was aware there was something wrong or unclear, but was not sure how to solve it. Comments like 'changing this enum breaks the world' are indicators of design problems. [examples](https://cppcoach.godbolt.org/z/Yz13K6TMc). Which by the way, doesn't mean you should remove them without changing the code.
 
-If you are breaking any of the guidelines or are doing something unexpected, it is good separate that code into a function, let the name explain **what** it is doing and add a comment to explain **why**. [[I.30]](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#i30-encapsulate-rule-violations)
+If you are breaking any of the guidelines or are doing something unexpected, it is good to separate that code into a function, let the name explain **what** it is doing and add a comment to explain **why**. [[I.30]](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#i30-encapsulate-rule-violations)
 Comments should explain WHY/HOW the code is doing something, try to cover the WHAT in the name of the class, function or lambda.
 
 Here is an example of a comment that is a code smell. Also I think the comment is justified. However, I would not be happy to find this 'make_example' and I would refactor it to make sure we do not 'rely' on code with known UB.
@@ -74,7 +74,7 @@ Another example; `std::shared_ptr<T>` is very generic, objects of this type can 
 -   Keep unrelated code in separate files
     -   **Rationale**: helps to keep the code organized, for a small project consider a separate file for every class. However for bigger projects, lets say more than 50000 lines, this can become a compilation bottleneck, so do not be too pedantic about it. It is perfectly fine to keep related classes and functions in the same file.
 -   Use the `#pragma once` include guard in headers.
-    -   **Rationale**: This is contentious, because it is non-standard, see [SF.8](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#sf8-use-include-guards-for-all-header-files) (but widely supported). It does the job of protecting the header from multiple inclusion and avoids the risk of having duplicate include-guard #defines. I think this out-weighs the drawback of the fact that it offers no protection from multiple inclusion if you [symlink](https://en.wikipedia.org/wiki/Pragma_once) files within a project. (don't do that ;) If you want to have standard compliance and ultimate portability, consider ignoring this guidelines.
+    -   **Rationale**: This is contentious, because it is non-standard, see [SF.8](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#sf8-use-include-guards-for-all-header-files) (but widely supported). It does the job of protecting the header from multiple inclusion and avoids the risk of having duplicate include-guard #defines. I think this outweighs the drawback of the fact that it offers no protection from multiple inclusion if you [symlink](https://en.wikipedia.org/wiki/Pragma_once) files within a project. (don't do that ;) If you want to have standard compliance and ultimate portability, consider ignoring this guideline.
 
 ## Rationales for the Default Guidelines:
 
@@ -214,7 +214,7 @@ Another example; `std::shared_ptr<T>` is very generic, objects of this type can 
 ## Misc
 
 -   List class data members in order big to small.
-    -   **Rationale**: Arranging data members from largest to smallest size can reduce memory padding or alignment overhead. Note this is not contradicting [C.47](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c47-define-and-initialize-data-members-in-the-order-of-member-declaration) if you use [C.48](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c48-prefer-default-member-initializers-to-member-initializers-in-constructors-for-constant-initializers) default member initializers. Also be aware that the order effects the default comparison <=> operator in C++20 and above.
+    -   **Rationale**: Arranging data members from largest to smallest size can reduce memory padding or alignment overhead. Note this is not contradicting [C.47](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c47-define-and-initialize-data-members-in-the-order-of-member-declaration) if you use [C.48](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c48-prefer-default-member-initializers-to-member-initializers-in-constructors-for-constant-initializers) default member initializers. Also be aware that the order affects the default comparison <=> operator in C++20 and above.
 -   Put switch statements in a separate function where each case only returns immediately. [example](https://cppcoach.godbolt.org/z/hca48Gjnq)
     -   **Rationale**: Isolating switch statements into separate functions and having each case return immediately simplifies the logic, making the code more readable and maintainable.
 -   Do not use more than `2` nested levels of conditional statements. If exceeded: refactor. [[F.56]](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#f56-avoid-unnecessary-condition-nesting)

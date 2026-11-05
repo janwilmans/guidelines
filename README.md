@@ -4,9 +4,9 @@ This is a Default Guidelines for C++ developers by Jan Wilmans (c) 2024
 
 The main purpose for this set of guidelines is to serve as a starting point for people that are new to the language or learners seeking to improve their C++ writing quality.
 
-The premise of 'Default Guidelines' are better than 'just guidelines' is that Defaults are opinionated and give direction. They should be a small set of weak rules that are easy to memorize and enforce.
+The premise of 'Default Guidelines' are better than 'just guidelines' is that Defaults are opinionated and give direction. They are not rules, but a small set of defaults that are easy to memorize and apply.
 
-It can also be used as a starting point for making your own Default Guidelines for a project.
+It can also be used as the starting point for a project: follow the defaults and write down only where the project deliberately deviates, and why.
 
 I collected these guidelines from 20 years of C++ experience and many teachings by others, honorable mentions go to [Scott Meyers](https://www.youtube.com/watch?v=wQxj20X-tIU), [Jason Turner](https://www.youtube.com/@cppweekly), [Klaus Iglberger](https://www.youtube.com/watch?v=PEcy1vYHb8A), [the Copperspice team](https://www.youtube.com/@CopperSpice), [Hana Dusíková](https://www.youtube.com/watch?v=C9MWAXYdFSY), Gert-Jan de Vos, [Anthony Williams](https://www.youtube.com/watch?v=JvHZ_OECOFU), [STL (Stephan T. Lavavej)](https://www.youtube.com/watch?v=JhgWFYfdIho), [Peter Bindels](https://www.youtube.com/watch?v=4V9QWHjRPMc), [Sy Brand](https://www.youtube.com/watch?v=MZo7k_IOCe8), [Sean Parent](https://www.youtube.com/watch?v=qH6sSOr-yk8) to name a few, probably I'm forgetting many others.
 
@@ -17,7 +17,7 @@ It is likely that the sources of what I describe here are found in any and all c
 These guidelines are free to use by anyone, if you find them useful, I would appreciate your support through a [Ko-fi](https://ko-fi.com/janwilmans).
 
 Most of the guidelines I describe here are considered 'Modern C++ guidelines' as of 2023. However, many of them are applicable regardless of whether you use C++11, C++26 or anything in between.
-The Default Guidelines are also mostly in line with Jason Turners's teachings on [C++ Weekly](https://www.youtube.com/@cppweekly). Also I added references to corresponding C++ Core Guidelines where applicable.
+The Default Guidelines are also mostly in line with Jason Turner's teachings on [C++ Weekly](https://www.youtube.com/@cppweekly). Also I added references to corresponding C++ Core Guidelines where applicable.
 
 # Brief
 
@@ -29,7 +29,7 @@ I also strive to keep it brief. Nobody wants to read a 200-page document before 
 
 These guidelines are just that, guidelines. They are not rules.
 
-The difference is, guidelines are suggestions that should be considered, but its ok to deviate from them. Rules imply more rigidity and should not be broken. (if you aim to follow good practices that is).
+The difference is, guidelines are suggestions that should be considered, but it's OK to deviate from them. Rules imply more rigidity and should not be broken. (if you aim to follow good practices that is).
 
 To express this in the words of [Kate Gregory ](https://www.youtube.com/watch?v=MBRoCdtZOYg): "I kinda like having a fence, because it keeps me from falling into the river accidentally. It doesn't stop you from going in, if you want to go into the river, go into the river." I think this is a good way to think about guidelines as well, use them as a default and if you go beyond them, tread carefully.
 
@@ -45,7 +45,7 @@ To re-affirm, do not use these guidelines as a strict "do this or else" directiv
 
 -   With 'guidelines' I will almost always refer to structure, language constructs, they are opinionated on what is preferred and what is not.
 
-The real value is having a set of guidelines for your team or ideally, for your organization, so you have shared defaults and style.
+The real value is in shared defaults and a shared style. Instead of writing your own rule book for your team or organization, start from the Default Guidelines and write down only where you deliberately deviate, each with its reason. Everything that is not on that list follows the defaults, so the code stays consistent and unsurprising, also across teams.
 
 references:
 
@@ -61,7 +61,7 @@ Suggestions for choosing a style:
 -   It can be very difficult to get clang-format to do _exactly_ what _you_ want, I found that is better to go through the options, look at the result and then adopt a set of options that you find least offensive ;)
 -   Strive for consistency. Prefer simple rules like: 'all type names start with a capital letter' or all type names are 'snake_cased'.
 -   Remember that almost all style choices will find resistance with _someone_.
--   Ultimately it is more important to have **one consistent style**, because that is what enhances **readability**, rather then **which style** is chosen.
+-   Ultimately it is more important to have **one consistent style**, because that is what enhances **readability**, rather than **which style** is chosen.
 -   Consider using nouns for class names and verbs for function names. Try to avoid abbreviations in names; they might make sense to you, but future readers (including yourself) might not understand or remember them.
 
 ## Scope
@@ -71,7 +71,7 @@ Suggestions for choosing a style:
 
 ## The Default Guidelines
 
-Generally, use the most fitting tool for the job, if it has less features, it allows for less mistakes.
+Generally, use the most fitting tool for the job, if it has fewer features, it allows for fewer mistakes.
 
 -   [H.1] Turn on warnings! and use sanitizers [[P.12]](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#p12-use-supporting-tools-as-appropriate) (see [details](warnings.md) here)
 -   [H.2] No raw loops [(Sean Parent, C++ Seasoning)](https://www.youtube.com/watch?v=qH6sSOr-yk8)
