@@ -5,29 +5,29 @@ I have standard 'sets' of warnings I use for new projects, these are them.
 ## GCC
 
 ```
--Werror -Wconversion -Wsign-conversion -Wall -Wextra -Wpedantic -Wdeprecated -fsanitize=address,undefined 
+-Werror -Wconversion -Wsign-conversion -Wall -Wextra -Wpedantic -Wdeprecated -fsanitize=address,undefined
 ```
 
 ## Clang
 
 ```
--Werror -Wconversion -Wsign-conversion -Wall -Wextra -Wpedantic -Wdeprecated -fsanitize=address,undefined 
+-Werror -Wconversion -Wsign-conversion -Wall -Wextra -Wpedantic -Wdeprecated -fsanitize=address,undefined
 ```
 
 ## MSVC
 
-Just having /W3 is is really good start, but /W4 is of course even better, certainly for new projects, see below for a more complete set.
+Just having /W3 is really good start, but /W4 is of course even better, certainly for new projects, see below for a more complete set.
 
 ```
-/W4 
+/W4
 ```
 
 I also use the defines: `NOMINMAX` and `WIN32_LEAN_AND_MEAN` for a little more standard compliance and less old headers included by default if you're going to include 'windows.h'.
 
 # More elaborate sets
 
-There are quite a few nice warnings you could add, I provide them here in CMAke syntax. I generally put this in a separate file 'CMakeLists.warnings.cmake' and include it top-level for projects that I want to enforce these warnings on.
-However, I think the recommended CMake approach is actually to make a 'target' with these options 'public' and make targets that want these options depend on it. So do want to will with that ;)
+There are quite a few nice warnings you could add, I provide them here in CMake syntax. I generally put this in a separate file 'CMakeLists.warnings.cmake' and include it top-level for projects that I want to enforce these warnings on.
+However, I think the recommended CMake approach is actually to make a 'target' with these options 'public' and make targets that want these options depend on it. So do what you will with that ;)
 You could look at the [DebugView++](https://github.com/CobaltFusion/DebugViewPP/blob/develop/CMakeLists.txt#L55) CMake setup as an example how to set that up.
 
 ## GCC and CLANG
@@ -65,8 +65,8 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
       -Wduplicated-branches
       -Wformat-overflow=2
       -Wno-shadow-field-in-constructor
-      # We allow these as they are known issues; this is how you can have 'warnings' for these issue, even is '-Werror' is enabled.
-      # This is usefull when you add these options to older projects and you have not fixed all the warnings yet.
+      # We allow these as they are known issues; this is how you can have 'warnings' for these issue, even when '-Werror' is enabled.
+      # This is useful when you add these options to older projects and you have not fixed all the warnings yet.
       -Wno-error=format-overflow=
       -Wno-error=useless-cast
       # Warnings that are not allowed in C compilation units

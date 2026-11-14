@@ -1,10 +1,10 @@
 # C++ Default Guidelines
 
-This is a Default Guidelines for C++ developers by Jan Wilmans (c) 2024
+This is a set of Default Guidelines for C++ developers by Jan Wilmans (c) 2024
 
 The main purpose for this set of guidelines is to serve as a starting point for people that are new to the language or learners seeking to improve their C++ writing quality.
 
-The premise of 'Default Guidelines' are better than 'just guidelines' is that Defaults are opinionated and give direction. They are not rules, but a small set of defaults that are easy to memorize and apply.
+The premise is that 'Default Guidelines' are better than 'just guidelines' because they are opinionated and give direction. They are not rules, but a small set of defaults that are easy to memorize and apply.
 
 It can also be used as the starting point for a project: follow the defaults and write down only where the project deliberately deviates, and why.
 
@@ -12,7 +12,7 @@ I collected these guidelines from 20 years of C++ experience and many teachings 
 
 Most recently my colleagues [Adriaan de Groot](https://github.com/adriaandegroot/) and Stefan Spronkmans helped me to refine the guidelines and I owe them a big thank you!
 
-It is likely that the sources of what I describe here are found in any and all conference talks since CppCon 2014. As I have spent countless hours visiting conferences and poring over the many, many videos of the talks I did not physically attend.
+It is likely that the sources of what I describe here are found in any and all conference talks since CppCon 2014 as I have spent countless hours visiting conferences and poring over the many, many videos of the talks I did not physically attend.
 
 These guidelines are free to use by anyone, if you find them useful, I would appreciate your support through a [Ko-fi](https://ko-fi.com/janwilmans).
 
@@ -31,7 +31,7 @@ These guidelines are just that, guidelines. They are not rules.
 
 The difference is, guidelines are suggestions that should be considered, but it's OK to deviate from them. Rules imply more rigidity and should not be broken. (if you aim to follow good practices that is).
 
-To express this in the words of [Kate Gregory ](https://www.youtube.com/watch?v=MBRoCdtZOYg): "I kinda like having a fence, because it keeps me from falling into the river accidentally. It doesn't stop you from going in, if you want to go into the river, go into the river." I think this is a good way to think about guidelines as well, use them as a default and if you go beyond them, tread carefully.
+To express this in the words of [Kate Gregory](https://www.youtube.com/watch?v=MBRoCdtZOYg): "I kinda like having a fence, because it keeps me from falling into the river accidentally. It doesn't stop you from going in, if you want to go into the river, go into the river." I think this is a good way to think about guidelines as well, use them as a default and if you go beyond them, tread carefully.
 
 I should also mention you should not follow guidelines mindlessly. Instead, think about the code, apply the defaults and if they work well, don't complicate things any further. Following these default guidelines typically results in the least surprising code.
 
@@ -58,7 +58,7 @@ There is an example `.clang-format` file included in the repository which was us
 Suggestions for choosing a style:
 
 -   Consider conforming to existing practices, if a certain style is already used for 90% of the code, the team is likely accustomed to reading this style. It might be worthwhile to configure clang-format to keep it close to the current style.
--   It can be very difficult to get clang-format to do _exactly_ what _you_ want, I found that is better to go through the options, look at the result and then adopt a set of options that you find least offensive ;)
+-   It can be very difficult to get clang-format to do _exactly_ what _you_ want, I found that it is better to go through the options, look at the result and then adopt a set of options that you find least offensive ;)
 -   Strive for consistency. Prefer simple rules like: 'all type names start with a capital letter' or all type names are 'snake_cased'.
 -   Remember that almost all style choices will find resistance with _someone_.
 -   Ultimately it is more important to have **one consistent style**, because that is what enhances **readability**, rather than **which style** is chosen.
@@ -104,7 +104,7 @@ And I can hear you think "but, sometimes...".
 EXACTLY: **sometimes** you need it.
 
 And that is why (I repeat) these are Default Guidelines, not rigid rules.
-If you can justify (to yourself): yes, I see the guidelines, but this case is special, then by all means, deviate. However, make it explicit. You may consider wrapping that `reinterpret_cast` you need into a function and let the function name explain the purpose and add the explain the reason **why** it is needed in a comment.
+If you can justify (to yourself): yes, I see the guidelines, but this case is special, then by all means, deviate. However, make it explicit. You may consider wrapping that `reinterpret_cast` you need into a function and let the function name explain the purpose and explain the reason **why** it is needed in a comment.
 
 ## Feedback very welcome!
 

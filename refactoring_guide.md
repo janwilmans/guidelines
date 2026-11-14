@@ -1,8 +1,8 @@
-# Dealing with existing code 
+# Dealing with existing code
 
 Dealing with existing code can be a challenge on its own. How can you fix or extend code you do not really understand?
 
-## understanding existing code 
+## understanding existing code
 
 To start to understand code one approach to consider is to refactor it!
 
@@ -10,16 +10,16 @@ To start to understand code one approach to consider is to refactor it!
 - initialize all variables at declaration
 - make variables `const` if possible
 - if the initialization of a variable is the result of multiple statements, consider moving this code into a function.
-- create lambda's to group pieces of code you understand and can now give a name, preferably a verb to express what it is doing.
+- create lambdas's to group pieces of code you understand and can now give a name, preferably a verb to express what it is doing.
 - rename variables that do not have descriptive names, change the name as soon as you think "aha, but it is really X".
-- prefer the most fitting tool for the job (unique_ptr iso shared_ptr, lock_guard iso unique_lock, etc)
+- prefer the most fitting tool for the job (unique_ptr instead of shared_ptr, lock_guard instead of unique_lock, etc)
 - Use braces and indentation to express code flow
 - remove dead code such as unreferenced variables
 - remove comments that do not add value
 - add [[nodiscard]]
 - change deeply nested code to fail early and factor out functions, the happy path is left-aligned
 - move repeated code into function, or keep the result in a wider scope.
-- add documentation to API functions once you understand them, for public API's
+- add documentation to API functions once you understand them, for public APIs
 
 to be continued...
 
